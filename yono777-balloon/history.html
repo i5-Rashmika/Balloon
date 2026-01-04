@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Balloon Pop History</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="arcade">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">📜</div>
+      <div>
+        <div class="title">Event History</div>
+        <div class="subtitle">Winners • Pops • Logs (saved in your browser)</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <a class="btn ghost" href="index.html">Back</a>
+      <button id="btnExportWinners" class="btn" type="button">Export Winners CSV</button>
+      <button id="btnExportLog" class="btn ghost" type="button">Export Log JSON</button>
+      <button id="btnClearAll" class="btn danger" type="button">Clear All</button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="grid2">
+      <section class="card block">
+        <div class="h">Winners</div>
+        <div class="muted small">Each pop round creates one winner.</div>
+        <div id="winners" class="list"></div>
+      </section>
+
+      <section class="card block">
+        <div class="h">Pop History</div>
+        <div class="muted small">Every popped balloon (round + timestamp).</div>
+        <div id="pops" class="list"></div>
+      </section>
+
+      <section class="card block" style="grid-column:1/-1;">
+        <div class="h">Event Log</div>
+        <div class="muted small">Actions recorded with timestamp.</div>
+        <div id="log" class="list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="history.js"></script>
+</body>
+</html>

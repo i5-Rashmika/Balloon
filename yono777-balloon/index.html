@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Balloon Pop UID Picker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="arcade">
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🎈</div>
+      <div>
+        <div class="title">Balloon Pop UID Picker</div>
+        <div class="subtitle">Paste UIDs → Load Balloons → POP continuously</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <a class="btn ghost" href="history.html">History</a>
+      <button id="btnExport" class="btn ghost" type="button">Export Winners CSV</button>
+      <button id="btnReset" class="btn danger" type="button" title="Clears local data">Reset</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel left">
+      <div class="card">
+        <div class="h">Paste UIDs (one per line)</div>
+        <div class="muted small">Also supports comma / space separated. Duplicates removed.</div>
+
+        <textarea id="uidInput" class="textarea" placeholder="Example:
+234567589
+987654321
+456789123"></textarea>
+
+        <div class="row wrap" style="margin-top:10px;">
+          <button id="btnLoad" class="btn primary" type="button">Load Balloons</button>
+          <button id="btnPop" class="btn success" type="button" disabled>POP 🎯</button>
+        </div>
+
+        <div id="counters" class="counters"></div>
+
+        <div class="divider"></div>
+
+        <div class="h">Winners</div>
+        <div id="winnerList" class="winnerList"></div>
+      </div>
+    </section>
+
+    <section class="panel right">
+      <div class="stage card">
+        <div class="stageTop">
+          <div class="stageTitle">Carnival Stage</div>
+          <div id="statusLine" class="muted small">Load UIDs to begin.</div>
+        </div>
+
+        <div class="sky carnival">
+          <!-- premium stage layers -->
+          <div class="curtains" aria-hidden="true"></div>
+
+          <div class="spotlight s1"></div>
+          <div class="spotlight s2"></div>
+          <div class="spotlight s3"></div>
+
+          <div class="sparkle" aria-hidden="true"></div>
+          <div class="glitter" aria-hidden="true"></div>
+          <div class="glass" aria-hidden="true"></div>
+
+          <div id="balloonField" class="balloonField"></div>
+
+          <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Winner modal -->
+  <div id="modal" class="modalOverlay" aria-hidden="true">
+    <div class="modal">
+      <div class="modalHead">
+        <div class="badge">🎉</div>
+        <div>
+          <div class="modalTitle">Congratulations!</div>
+          <div class="muted small">A balloon popped and revealed a winner</div>
+        </div>
+        <button id="btnCloseModal" class="btn ghost" type="button">Close</button>
+      </div>
+
+      <div class="modalBody">
+        <div class="muted small">WINNER UID</div>
+        <div id="modalUid" class="modalUid">—</div>
+
+        <div class="row wrap" style="margin-top:14px;">
+          <button id="btnNextPop" class="btn primary" type="button">Next Pop</button>
+          <button id="btnOk" class="btn ghost" type="button">OK</button>
+        </div>
+
+        <div class="muted small" style="margin-top:10px;">
+          Next Pop will pop another random remaining balloon.
+        </div>
+      </div>
+
+      <div id="confetti" class="confetti" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
